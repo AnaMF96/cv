@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Morattori · Product Operations</title>
+<style>
+  :root{
+    --ink:#13151b;
+    --muted:#5c6270;
+    --faint:#8a90a0;
+    --line:#e7e9f0;
+    --disc:#2f5bea;
+    --disc-soft:#eef2ff;
+    --build:#0ea672;
+    --build-soft:#e7f7f0;
+    --navy:#0d1b3e;
+    --bg:#ffffff;
+    --maxw:900px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:#eef0f5;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;font-size:16px;
+  }
+  .page{max-width:var(--maxw);margin:28px auto;background:var(--bg);border-radius:22px;
+    box-shadow:0 10px 50px rgba(15,20,45,.10);overflow:hidden;}
+  a{color:inherit;}
+
+  header{padding:44px 52px 34px;background:linear-gradient(135deg,#0d1b3e 0%,#1a2f6e 100%);color:#fff;}
+  .name{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.05;}
+  .role{font-size:16px;font-weight:600;color:#a9c0ff;margin:10px 0 0;letter-spacing:.01em;}
+  .now{font-size:13.5px;color:#c2ccea;margin:5px 0 0;}
+  .tagline{font-size:18px;color:#dfe5f5;margin:16px 0 0;max-width:660px;line-height:1.5;}
+  .tagline b{color:#fff;}
+  .cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;}
+  .btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;
+    text-decoration:none;border-radius:999px;padding:9px 16px;transition:.15s;}
+  .btn-primary{background:#fff;color:var(--navy);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);}
+  .btn-ghost:hover{background:rgba(255,255,255,.2);}
+
+  .tabs{display:flex;gap:6px;padding:16px 52px 0;border-bottom:1px solid var(--line);background:#fff;}
+  .tab{appearance:none;border:none;background:none;cursor:pointer;font-family:inherit;
+    font-size:14.5px;font-weight:700;color:var(--faint);padding:12px 6px 14px;position:relative;}
+  .tab.active{color:var(--navy);}
+  .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+    background:var(--disc);border-radius:3px 3px 0 0;}
+  .tabpane{display:none;}
+  .tabpane.active{display:block;}
+
+  main{padding:0 52px;}
+  section{padding-top:36px;}
+  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--faint);margin:0 0 18px;}
+
+  .phase{border-radius:18px;padding:22px 22px 24px;margin-bottom:14px;}
+  .phase-disc{background:var(--disc-soft);}
+  .phase-build{background:var(--build-soft);}
+  .phase-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .phase-num{width:26px;height:26px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .phase-disc .phase-num{background:var(--disc);}
+  .phase-build .phase-num{background:var(--build);}
+  .phase-title{font-size:16px;font-weight:700;}
+  .phase-title small{font-weight:500;color:var(--muted);font-size:14px;}
+  .cards{display:flex;gap:12px;flex-wrap:wrap;}
+  .wcard{flex:1 1 160px;background:#fff;border-radius:13px;padding:16px 16px 14px;
+    border:1px solid rgba(0,0,0,.05);min-width:150px;}
+  .wcard .ico{font-size:22px;line-height:1;}
+  .wcard .h{font-weight:700;font-size:14.5px;margin:9px 0 3px;}
+  .wcard .s{font-size:13px;color:var(--muted);line-height:1.4;}
+  .flow-arrow{text-align:center;color:var(--faint);font-size:22px;line-height:1;margin:2px 0 14px;}
+
+  .achv{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .achv .item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--build);
+    border-radius:12px;padding:15px 17px;}
+  .achv .item.blue{border-left-color:var(--disc);}
+  .achv .chk{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--build-soft);color:var(--build);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-top:1px;}
+  .achv .item.blue .chk{background:var(--disc-soft);color:var(--disc);}
+  .achv .txt{font-size:14px;line-height:1.42;color:var(--muted);}
+  .achv .txt b{color:var(--ink);}
+
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .case{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;transition:.15s;}
+  .case:hover{border-color:var(--disc);box-shadow:0 6px 20px rgba(47,91,234,.10);transform:translateY(-1px);}
+  .case .top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .case .ico{font-size:20px;}
+  .case .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);}
+  .case h3{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--ink);line-height:1.25;}
+  .case p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45;}
+  .case .metric{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:var(--build);}
+  .case .metric.blue{color:var(--disc);}
+  .case .open{float:right;color:var(--faint);font-size:13px;font-weight:600;margin-top:12px;}
+
+  .skill-row{margin-bottom:16px;}
+  .skill-row .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:8px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{background:#f1f3f9;color:#3a4152;border-radius:8px;padding:6px 12px;font-size:13.5px;font-weight:600;}
+  .chip.lang{background:var(--disc-soft);color:var(--disc);}
+
+  .xp{margin-bottom:20px;}
+  .xp .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;}
+  .xp .t{font-weight:700;font-size:16px;}
+  .xp .co{color:var(--disc);}
+  .xp .d{font-size:12.5px;color:var(--faint);white-space:nowrap;}
+  .xp .sub{font-size:13.5px;color:var(--muted);font-style:italic;margin:2px 0 8px;}
+  .xp ul{margin:0;padding-left:18px;}
+  .xp li{font-size:14px;color:var(--muted);margin-bottom:4px;line-height:1.4;}
+  .xp .res{font-size:12px;font-weight:700;color:var(--build);text-transform:uppercase;letter-spacing:.05em;margin:10px 0 4px;}
+  .edu{font-size:14px;color:var(--muted);margin-bottom:6px;}
+  .edu b{color:var(--ink);font-weight:600;}
+
+  footer{margin-top:40px;padding:24px 52px 30px;background:#f7f8fc;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);}
+  footer a{color:var(--disc);text-decoration:none;font-weight:600;}
+
+  @media (max-width:680px){
+    header{padding:32px 24px 26px;}
+    .name{font-size:31px;}
+    main{padding:0 24px;}
+    .tabs{padding:14px 24px 0;}
+    footer{padding:22px 24px;}
+    .cases,.achv{grid-template-columns:1fr;}
+  }
+  @media print{
+    body{background:#fff;}
+    .page{box-shadow:none;margin:0;border-radius:0;max-width:100%;}
+    header{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .tabs,.btn-ghost{display:none;}
+    .phase,.chip,.case,.achv .item{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;}
+    .tabpane{display:block !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1 class="name">Ana Morattori</h1>
+    <p class="role">Product Operations · perfil data-native y hands-on</p>
+    <p class="now">Actualmente Product &amp; Operations Lead en FounderNest, AI native B2B Startup</p>
+    <p class="tagline">Descubro <b>qué necesitan de verdad los usuarios</b> leyendo los datos y hablando con ellos, y luego <b>lo construyo de principio a fin.</b></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://kaput-elm-8c7.notion.site/Building-Impactful-Systems-2fd53feedf9f800ab454c26f6c936ea1" target="_blank" rel="noopener">◆ Ver portfolio</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/ana-morattori/?locale=en_US" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/AnaMF96" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="mailto:aamorattori1996@gmail.com">Email</a>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="pres">Presentación</button>
+    <button class="tab" data-tab="cv">CV</button>
+  </div>
+
+  <main>
+
+  <!-- ===================== PRESENTACIÓN ===================== -->
+  <div id="pres" class="tabpane active">
+
+    <!-- CÓMO TRABAJO -->
+    <section>
+      <p class="eyebrow">Cómo trabajo</p>
+      <div class="phase phase-disc">
+        <div class="phase-head">
+          <span class="phase-num">1</span>
+          <span class="phase-title">Entender qué necesitan los usuarios &nbsp;<small>· señales cualitativas + cuantitativas</small></span>
+        </div>
+        <div class="cards">
+          <div class="wcard"><div class="ico">📊</div><div class="h">Analizar los datos</div><div class="s">SQL, BigQuery, Metabase: leer las señales cuantitativas.</div></div>
+          <div class="wcard"><div class="ico">🎙️</div><div class="h">Hablar con usuarios</div><div class="s">Entrevistas y feedback: entender la historia tras los números.</div></div>
+          <div class="wcard"><div class="ico">🎯</div><div class="h">Enmarcar lo importante</div><div class="s">Convertir señales dispersas en un problema claro y priorizado.</div></div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="phase phase-build">
+        <div class="phase-head">
+          <span class="phase-num">2</span>
+          <span class="phase-title">Construirlo de principio a fin &nbsp;<small>· cuando ya está claro qué hay que construir</small></span>
+        </div>
+        <div class="cards">
+          <div class="wcard"><div class="ico">🧪</div><div class="h">Prototipar</div><div class="s">Prototipos con datos reales para validar con usuarios en días.</div></div>
+          <div class="wcard"><div class="ico">🔧</div><div class="h">Pipelines y herramientas</div><div class="s">Pipelines de datos y herramientas internas, con ayuda de IA.</div></div>
+          <div class="wcard"><div class="ico">📐</div><div class="h">Modelar y especificar</div><div class="s">Modelar los datos y definir la lógica y los criterios de éxito.</div></div>
+          <div class="wcard"><div class="ico">🤝</div><div class="h">Handoff a ingeniería</div><div class="s">Specs claras para que ingeniería ejecute, no explore.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGROS -->
+    <section>
+      <p class="eyebrow">Logros</p>
+      <div class="achv">
+        <div class="item blue"><div class="chk">★</div><div class="txt"><b>De Junior a Lead en menos de 3 años</b>, con dos promociones por impacto.</div></div>
+        <div class="item blue"><div class="chk">✓</div><div class="txt">Lancé <b>productos con la adopción</b> necesaria para sostener los objetivos de <b>ventas y upselling</b> del equipo.</div></div>
+        <div class="item"><div class="chk">✓</div><div class="txt">Creé nuevos procesos que mejoraron la <b>cobertura del producto en un 70%</b>.</div></div>
+        <div class="item"><div class="chk">✓</div><div class="txt">Este trimestre lideré iniciativas de calidad de datos que la subieron un <b>8%</b>, alcanzando el objetivo trimestral del equipo.</div></div>
+      </div>
+    </section>
+
+    <!-- TRABAJO DESTACADO -->
+    <section>
+      <p class="eyebrow">Trabajo destacado &nbsp;·&nbsp; <a href="https://kaput-elm-8c7.notion.site/Building-Impactful-Systems-2fd53feedf9f800ab454c26f6c936ea1" target="_blank" rel="noopener" style="color:var(--disc);text-decoration:none;">4 casos →</a></p>
+      <div class="cases">
+        <a class="case" target="_blank" rel="noopener" href="https://kaput-elm-8c7.notion.site/p/30153feedf9f800b97edd705d01fa122">
+          <div class="top"><span class="ico">🧪</span><span class="tag">Discovery · Prototipado</span></div>
+          <h3>Product discovery con prototipos en producción</h3>
+          <p>Prototipos con datos reales para que los usuarios probaran con sus propias consultas antes de construir nada.</p>
+          <span class="metric">Semanas → días para validar</span><span class="open">Abrir →</span>
+        </a>
+        <a class="case" target="_blank" rel="noopener" href="https://kaput-elm-8c7.notion.site/p/33153feedf9f8050af5ed054464e2862">
+          <div class="top"><span class="ico">🔎</span><span class="tag">IA aplicada · Conocimiento</span></div>
+          <h3>Conocimiento de transcripciones, buscable con RAG</h3>
+          <p>Sistema de retrieval que separa recuperación, síntesis y validación para mantener respuestas fiables.</p>
+          <span class="metric blue">Conocimiento del usuario, buscable</span><span class="open">Abrir →</span>
+        </a>
+        <a class="case" target="_blank" rel="noopener" href="https://kaput-elm-8c7.notion.site/p/30153feedf9f808490abdc407b9fa810">
+          <div class="top"><span class="ico">✅</span><span class="tag">Calidad de datos · IA aplicada</span></div>
+          <h3>Mejorar la calidad de datos con evaluación de LLMs</h3>
+          <p>Evaluadores propios para medir mejoras y evitar regresiones, iterando con seguridad.</p>
+          <span class="metric">Calidad medible, sin regresiones</span><span class="open">Abrir →</span>
+        </a>
+        <a class="case" target="_blank" rel="noopener" href="https://kaput-elm-8c7.notion.site/p/2fd53feedf9f80408644dc0c067f4d33">
+          <div class="top"><span class="ico">⚙️</span><span class="tag">Operaciones · Automatización</span></div>
+          <h3>Automatización de un proceso operativo mensual</h3>
+          <p>Un proceso recurrente que antes se ejecutaba a mano cada mes. Lo automaticé separando la orquestación (n8n) de la ejecución pesada (Python en Cloud Run), para que corra solo y con fiabilidad.</p>
+          <span class="metric">16 h → 15 min al mes</span><span class="open">Abrir →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section>
+      <p class="eyebrow">Habilidades</p>
+      <div class="skill-row">
+        <div class="k">Datos</div>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Metabase</span><span class="chip">Google Sheets</span><span class="chip">Calidad de datos</span><span class="chip">Definición de KPIs</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="k">Construcción / Técnico</div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">n8n</span><span class="chip">Prototipado rápido</span><span class="chip">Pipelines de datos</span><span class="chip">Automatización</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="k">IA aplicada</div>
+        <div class="chips"><span class="chip">Evaluación de LLMs</span><span class="chip">RAG</span><span class="chip">Diseño de prompts</span><span class="chip">Frameworks de evaluación</span></div>
+      </div>
+      <div class="skill-row">
+        <div class="k">Producto y Operaciones</div>
+        <div class="chips"><span class="chip">Discovery</span><span class="chip">Investigación de usuarios</span><span class="chip">Diseño de experimentos</span><span class="chip">Diseño y optimización de procesos</span><span class="chip">Priorización</span><span class="chip">Resolución de problemas</span></div>
+      </div>
+      <div class="skill-row" style="margin-bottom:0;">
+        <div class="k">Idiomas</div>
+        <div class="chips"><span class="chip lang">Español (nativo)</span><span class="chip lang">Inglés (C1)</span><span class="chip lang">Portugués (B1)</span></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================== CV ===================== -->
+  <div id="cv" class="tabpane">
+
+    <section>
+      <p class="eyebrow">Experiencia</p>
+
+      <div class="xp">
+        <div class="top"><span class="t">Product &amp; Operations Lead · <span class="co">FounderNest</span></span><span class="d">Ene 2022 - Actualidad</span></div>
+        <div class="sub">AI native B2B Startup.</div>
+        <ul>
+          <li>Liderar iniciativas de producto y operaciones end-to-end, desde entrevistas con usuarios hasta la entrega rápida de prototipos.</li>
+          <li>Diseño de soluciones impulsadas por inteligencia artificial, listas para ser implementadas por equipos de ingeniería.</li>
+          <li>Trabajo en equipos multifuncionales aplicando metodologías ágiles (Scrum, Kanban).</li>
+          <li>Colaboración con el equipo de datos para resolver problemas de calidad, optimizar flujos de trabajo y lanzar mejoras de producto.</li>
+          <li>Escalar sistemas internos en diferentes áreas de la empresa.</li>
+        </ul>
+        <div class="res">Logros</div>
+        <ul>
+          <li>Promoción de posición junior a senior y luego a líder en menos de 3 años.</li>
+          <li>Creé nuevos procesos que mejoraron la cobertura del producto en un 70%.</li>
+          <li>Aumenté la calidad de los datos en un 20%.</li>
+          <li>Este trimestre lideré iniciativas de calidad de datos que subieron la calidad un 8%, alcanzando el objetivo trimestral del equipo.</li>
+        </ul>
+      </div>
+
+      <div class="xp">
+        <div class="top"><span class="t">Marketplace &amp; Ops Associate · <span class="co">EOTRACE / Florasquare</span></span><span class="d">Ene 2021 - Ene 2022</span></div>
+        <ul>
+          <li>Me uní a Eotrace en las fases iniciales del proyecto cuando solo estaba el fundador</li>
+          <li>Me encargué de crear todos los procesos para encontrar y hacer onboarding de los vendedores, así como crear los catálogos de productos usando herramientas de webscraping</li>
+          <li>Lideré iniciativas de growth hacking y aporté feedback de producto para definir la hoja de ruta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Formación</p>
+      <div class="edu"><b>Grado en Economía</b>, Universidad de Sevilla.</div>
+      <div class="edu">Semestre de intercambio en FECAP, São Paulo · Erasmus en ISCTE, Lisboa.</div>
+      <div class="edu"><b>Programa Áurea</b>, bootcamp de emprendimiento para mujeres, 7 meses (2º puesto del proyecto).</div>
+      <div class="edu"><b>Campus Innovation COVAP</b>, finalista del programa de innovación.</div>
+    </section>
+
+    <section style="padding-bottom:8px;">
+      <p class="eyebrow">Idiomas</p>
+      <div class="chips"><span class="chip lang">Español (nativo)</span><span class="chip lang">Inglés (C1)</span><span class="chip lang">Portugués (B1)</span></div>
+      <p style="font-size:13px;color:var(--faint);margin-top:18px;">Habilidades completas en la pestaña <b>Presentación</b>. CV en PDF disponible.</p>
+    </section>
+
+  </div>
+
+  </main>
+
+  <footer>
+    <span>Ana Morattori · Bilbao, España · Product Operations</span>
+    <span><a href="https://kaput-elm-8c7.notion.site/Building-Impactful-Systems-2fd53feedf9f800ab454c26f6c936ea1" target="_blank" rel="noopener">Ver portfolio completo →</a></span>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+      document.querySelectorAll('.tabpane').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      document.getElementById(b.dataset.tab).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
